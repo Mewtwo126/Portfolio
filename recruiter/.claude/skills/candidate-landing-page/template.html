@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  CANDIDATE LANDING PAGE TEMPLATE
+  Fill the four EDIT ZONES marked below. Everything else is the reusable shell.
+    1) DESIGN TOKENS  (:root)        -> colors + fonts lifted from the design reference
+    2) BRAND CHROME   (header/footer)-> logo mark, brand name, tagline
+    3) COMPANY COPY   (hero + about) -> hook, lede, About the company
+    4) ROLES DATA     (<script>)     -> one entry per role; single role = one entry
+  Output is one self-contained index.html. No build step. Opens locally.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{BRAND_NAME}} Careers — You're Being Considered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- EDIT ZONE 1a: swap the font family to match the design reference -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ===== EDIT ZONE 1b: DESIGN TOKENS — lift these from the screenshot / company URL ===== */
+  :root {
+    --brand: #16b4e6;        /* primary accent: buttons, checks, eyebrows */
+    --brand-deep: #0f9fcf;   /* darker accent for hovers */
+    --dark: #0a2230;         /* header + CTA band base */
+    --dark-2: #061620;       /* header gradient start / footer */
+    --ink: #2c3a44;          /* headings + strong body */
+    --ink-soft: #5a6772;     /* body copy */
+    --bg: #eef1f3;           /* page background top */
+    --bg-2: #e7ebed;         /* page background bottom */
+    --white: #ffffff;
+    --line: #dde3e7;         /* borders / dividers */
+    --font: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  /* ===== END EDIT ZONE 1 ===== */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font); color: var(--ink);
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  header { background: linear-gradient(100deg, var(--dark-2) 0%, var(--dark) 55%, #0c3140 100%); color: #fff; }
+  .header-inner { display: flex; align-items: center; gap: 14px; padding: 18px 28px; max-width: 980px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 11px; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-text .name { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
+  .logo-text .name b { color: var(--brand); font-weight: 700; }
+  .logo-text .tag { font-size: 8.5px; font-weight: 600; letter-spacing: 2px; color: #b9d7e4; margin-top: 4px; }
+
+  .hero { padding: 64px 0 36px; }
+  .eyebrow { color: var(--brand); font-weight: 700; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(34px, 5.5vw, 52px); font-weight: 700; color: var(--ink); letter-spacing: -1px; line-height: 1.08; max-width: 760px; }
+  .hero p.lede { margin-top: 20px; font-size: 18px; color: var(--ink-soft); max-width: 640px; font-weight: 400; }
+
+  .selector-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-top: 36px; box-shadow: 0 10px 30px rgba(10,34,48,0.06); max-width: 560px; }
+  .selector-card label { display: block; font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+  .select-shell { position: relative; }
+  .select-shell::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2.5px solid var(--brand); border-bottom: 2.5px solid var(--brand); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  select { width: 100%; appearance: none; -webkit-appearance: none; font-family: inherit; font-size: 16px; font-weight: 500; color: var(--ink); background: #f6f9fa; border: 1.5px solid var(--line); border-radius: 9px; padding: 15px 44px 15px 16px; cursor: pointer; transition: border-color .15s ease; }
+  select:focus { outline: none; border-color: var(--brand); }
+
+  section.block { padding: 30px 0; }
+  .section-tag { color: var(--brand); font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.5px; margin-bottom: 16px; }
+  .block p { color: var(--ink-soft); font-size: 16.5px; max-width: 760px; }
+  .divider { height: 1px; background: var(--line); margin: 8px 0; }
+
+  #role-empty { margin-top: 6px; padding: 40px 0 60px; color: var(--ink-soft); font-size: 17px; }
+  #role-empty .arrow { color: var(--brand); font-weight: 700; }
+  #role-content { display: none; }
+  #role-content.active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .role-title { font-size: clamp(28px, 4vw, 38px); font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin-bottom: 6px; }
+  .role-hook { font-size: 19px; color: var(--ink); font-weight: 500; max-width: 720px; margin-bottom: 8px; }
+  .role-hook .accent { box-shadow: inset 0 -10px 0 rgba(22,180,230,0.18); }
+
+  .highlights { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 24px; }
+  .highlights .pill { display: flex; align-items: center; gap: 11px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px 11px 13px; font-weight: 600; font-size: 14.5px; color: var(--ink); box-shadow: 0 5px 16px rgba(10,34,48,0.05); }
+  .highlights .pill .ic { flex: 0 0 auto; width: 23px; height: 23px; border-radius: 50%; background: var(--brand); position: relative; }
+  .highlights .pill .ic::after { content: ""; position: absolute; left: 8px; top: 6px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+  ul.fit { list-style: none; margin-top: 6px; }
+  ul.fit li { position: relative; padding-left: 34px; margin-bottom: 14px; color: var(--ink-soft); font-size: 16.5px; max-width: 740px; }
+  ul.fit li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); }
+  ul.fit li::after { content: ""; position: absolute; left: 7px; top: 9px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+  .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 6px; }
+  .benefits .item { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); font-size: 16px; }
+  .benefits .dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--brand); margin-top: 8px; }
+
+  .cta-band { margin-top: 40px; background: linear-gradient(100deg, var(--dark-2), #0c3140); border-radius: 16px; padding: 44px 40px; text-align: center; color: #fff; }
+  .cta-band h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .cta-band p { color: #bcd6e1; font-size: 16px; margin-bottom: 24px; }
+  .btn { display: inline-block; background: var(--brand); color: var(--dark); font-family: inherit; font-weight: 700; font-size: 14.5px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 16px 32px; border-radius: 10px 10px 10px 2px; transition: transform .12s ease, background .15s ease; box-shadow: 0 8px 22px rgba(22,180,230,0.28); }
+  .btn:hover { background: var(--brand-deep); transform: translateY(-2px); }
+  .apply-fallback { display: block; margin-top: 14px; font-size: 13px; color: #9fc2d1; }
+  .apply-fallback a { color: #fff; text-decoration: underline; }
+
+  footer { margin-top: 56px; background: var(--dark-2); color: #8fb0bf; font-size: 13px; padding: 26px 0; text-align: center; }
+  footer b { color: #fff; font-weight: 600; }
+
+  @media (max-width: 620px) { .benefits { grid-template-columns: 1fr; } .hero { padding: 44px 0 28px; } .cta-band { padding: 34px 24px; } }
+</style>
+</head>
+<body>
+
+<!-- ===== EDIT ZONE 2: BRAND CHROME — recreate the logo mark + name + tagline from the reference ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <!-- Replace this SVG with a simple recreation of the company's logo mark, themed to --brand -->
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="17" cy="17" r="13" stroke="var(--brand)" stroke-width="2.4" fill="none"/>
+        <circle cx="17" cy="17" r="4" fill="var(--brand)"/>
+      </svg>
+      <div class="logo-text">
+        <span class="name">{{BRAND_NAME}}<b>.</b></span>
+        <span class="tag">{{TAGLINE}}</span>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ===== END EDIT ZONE 2 ===== -->
+
+<main>
+  <div class="wrap">
+    <!-- ===== EDIT ZONE 3: COMPANY COPY — hero hook, lede, About the company ===== -->
+    <section class="hero">
+      <div class="eyebrow">You're being considered</div>
+      <h1>{{HERO_HEADLINE}}</h1>
+      <p class="lede">{{HERO_LEDE}}</p>
+
+      <div class="selector-card">
+        <label for="role-select">What role are you being considered for?</label>
+        <div class="select-shell">
+          <select id="role-select">
+            <option value="" selected>Select your role…</option>
+            <!-- EDIT: one <option value="role-key"> per role. Keep keys matching ROLES below. -->
+            <option value="role-key-1">{{ROLE_1_TITLE}}</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-tag">About {{BRAND_NAME}}</div>
+      <h2>{{ABOUT_COMPANY_HEADLINE}}</h2>
+      <p>{{ABOUT_COMPANY_BODY}}</p>
+    </section>
+    <!-- ===== END EDIT ZONE 3 ===== -->
+
+    <div class="wrap" style="padding:0"><div class="divider"></div></div>
+
+    <div id="role-empty">
+      <span class="arrow">↑</span> &nbsp;Choose your role above and this page will fill in with the details for it.
+    </div>
+
+    <div id="role-content">
+      <section class="block">
+        <div class="section-tag" id="role-tag"></div>
+        <div class="role-title" id="role-title"></div>
+        <p class="role-hook" id="role-hook"></p>
+        <div class="highlights" id="role-highlights"></div>
+      </section>
+      <section class="block">
+        <h2>About the role</h2>
+        <p id="role-about"></p>
+      </section>
+      <section class="block">
+        <h2>You're a fit if you…</h2>
+        <ul class="fit" id="role-fit"></ul>
+      </section>
+      <section class="block">
+        <h2>Compensation &amp; benefits</h2>
+        <div class="benefits" id="role-benefits"></div>
+      </section>
+      <section class="block">
+        <div class="cta-band">
+          <h3 id="cta-head">Ready to take the next step?</h3>
+          <p id="cta-sub"></p>
+          <a class="btn" id="apply-btn" href="#" target="_blank" rel="noopener">Book your interview</a>
+          <span class="apply-fallback" id="apply-fallback"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><b>{{BRAND_NAME}}</b> &nbsp;·&nbsp; {{TAGLINE}}</div>
+</footer>
+
+<script>
+  /* ===== EDIT ZONE 4: ROLES DATA — one entry per role. Single role = one entry. =====
+     - cta : how the candidate takes the next step. Choose one mode per role (or per page):
+         { mode: "book",  url: "https://calendly.com/you/15min" }  -> button reads "Book your interview"
+         { mode: "apply", url: "https://www.indeed.com/viewjob?jk=..." } -> button reads "Apply for {title}"
+       Leave url as "" if not known yet (button hides, graceful fallback note shows).
+     - highlights : 2-3 lead perks rendered as pills under the hook (from outreach notes if provided).
+     - hook : one line; wrap the punchy phrase in <span class='accent'>...</span>.
+     - All copy runs through the anti_word_guide voice gate before it lands here. */
+  const ROLES = {
+    "role-key-1": {
+      tag: "{{ROLE_1_TAG}}",                 // e.g. "Operations · Remote"
+      title: "{{ROLE_1_TITLE}}",
+      cta: { mode: "book", url: "" },        // mode: "book" (Calendly) or "apply" (career/Indeed URL)
+      highlights: ["{{PERK_A}}", "{{PERK_B}}", "{{PERK_C}}"],
+      hook: "{{ROLE_1_HOOK}}",
+      about: "{{ROLE_1_ABOUT}}",
+      fit: ["{{FIT_1}}", "{{FIT_2}}", "{{FIT_3}}"],
+      benefits: ["{{BENEFIT_1}}", "{{BENEFIT_2}}", "{{BENEFIT_3}}"],
+      ctaSub: "{{ROLE_1_CTA_SUB}}"
+    }
+    // add more role objects here for a multi-role page
+  };
+
+  const select = document.getElementById("role-select");
+  const empty = document.getElementById("role-empty");
+  const content = document.getElementById("role-content");
+
+  function renderRole(key) {
+    const r = ROLES[key];
+    if (!r) { content.classList.remove("active"); empty.style.display = "block"; return; }
+
+    document.getElementById("role-tag").textContent = r.tag || "";
+    document.getElementById("role-title").textContent = r.title || "";
+    document.getElementById("role-hook").innerHTML = r.hook || "";
+    document.getElementById("role-about").textContent = r.about || "";
+
+    const hl = document.getElementById("role-highlights"); hl.innerHTML = "";
+    (r.highlights || []).forEach(function (h) {
+      const pill = document.createElement("div"); pill.className = "pill";
+      pill.innerHTML = '<span class="ic"></span><span></span>';
+      pill.lastChild.textContent = h; hl.appendChild(pill);
+    });
+
+    const fit = document.getElementById("role-fit"); fit.innerHTML = "";
+    (r.fit || []).forEach(function (f) { const li = document.createElement("li"); li.textContent = f; fit.appendChild(li); });
+
+    const ben = document.getElementById("role-benefits"); ben.innerHTML = "";
+    (r.benefits || []).forEach(function (b) {
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML = '<span class="dot"></span><span></span>';
+      item.lastChild.textContent = b; ben.appendChild(item);
+    });
+
+    document.getElementById("cta-sub").textContent = r.ctaSub || "";
+
+    // CTA button: "book" -> Book your interview (Calendly); "apply" -> Apply (career/Indeed URL).
+    // Only wire it up if we have a real URL. Otherwise hide it and show a graceful note.
+    const btn = document.getElementById("apply-btn");
+    const fb = document.getElementById("apply-fallback");
+    const cta = r.cta || {};
+    const label = cta.mode === "apply" ? "Apply for " + r.title : "Book your interview";
+    if (cta.url && /^https?:\/\//i.test(cta.url)) {
+      btn.style.display = "inline-block";
+      btn.textContent = label;
+      btn.href = cta.url;
+      fb.textContent = "";
+    } else {
+      btn.style.display = "none";
+      fb.textContent = "This link is coming soon — reply to the recruiter who sent you this page to take the next step.";
+    }
+
+    empty.style.display = "none";
+    content.classList.add("active");
+  }
+
+  select.addEventListener("change", function () { renderRole(this.value); });
+
+  // Deep-link + refresh resilience: ?role=role-key-1 preselects and renders that role.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var pre = params.get("role");
+    if (pre && ROLES[pre]) { select.value = pre; renderRole(pre); }
+  })();
+</script>
+</body>
+</html>

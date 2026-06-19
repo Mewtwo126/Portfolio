@@ -1,0 +1,44 @@
+# This is the portfolio-safe export of AI-OS.
+# Client folders, PII, and operational memory are excluded.
+
+# Real client folders (never include these)
+recruiter/AllianceHCM/
+recruiter/Altumint/
+recruiter/Brubacher/
+recruiter/Carpenter*/
+recruiter/Deloitte/
+recruiter/Peirce*/
+recruiter/Sanborn*/
+recruiter/National*/
+
+# Operational memory with live search context
+recruiter/Memory.md
+recruiter/daily-ops/
+recruiter/experiment-log.md
+recruiter/food-for-thought.md
+recruiter/market-intel/
+recruiter/tooling-intel/
+recruiter/utilities/
+recruiter/mcp-servers/
+recruiter/agents/
+recruiter/personal-cadence.md
+
+# Content creator drafts-in-progress (published posts are included)
+content-creator/1_inbox/
+content-creator/2_drafts/
+
+# Binary documents
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+
+# OS / tooling
+.DS_Store
+.claude/*
+!.claude/skills/
+!.claude/skills/**
+*.swp
+*.tmp
