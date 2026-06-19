@@ -2,7 +2,17 @@
 
 **Aston Rankins** · Senior Talent Consultant, ORS Partners
 
-An operating system for a recruiting practice. One monorepo, two domain agents, a shared knowledge layer. The system runs full-cycle recruiting across multiple client engagements, manages a LinkedIn content practice, and maintains a self-updating skill inventory — all through natural language routed by a root brain into the agent that owns the work.
+An operating system for a recruiting practice. One monorepo, two domain agents, a shared knowledge layer. The system runs full-cycle recruiting across multiple client engagements, manages a LinkedIn content practice, and maintains a self-updating skill inventory, all through natural language routed by a root brain into the agent that owns the work.
+
+---
+
+## Start here
+
+This repository is a **portfolio-safe export**. Real client data, operational memory, and code holding live keys are excluded by design. Three files map what's here against what runs in production:
+
+- **[STATUS.md](STATUS.md)** — what runs today, what's synthetic, what's excluded and why.
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — the system at a glance: routing, the sourcing chain, the daily loop, the export boundary.
+- **[DECISIONS.md](DECISIONS.md)** — the design calls behind the system and the trade-offs each one accepted.
 
 ---
 
